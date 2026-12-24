@@ -517,6 +517,7 @@
     game.soundOn = !game.soundOn;
     $("soundButton").innerHTML = `${game.soundOn ? "♫" : "♪"} <span>Sound ${game.soundOn ? "on" : "off"}</span>`;
     $("soundButton").setAttribute("aria-label", game.soundOn ? "Mute sound" : "Enable sound");
+    $("soundButton").setAttribute("aria-pressed", String(game.soundOn));
     if (game.soundOn) { activateSound(); tone(440, .08); }
   });
 
