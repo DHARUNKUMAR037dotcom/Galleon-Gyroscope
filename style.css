@@ -23,6 +23,10 @@ body {
   font-family: var(--font-ui);
 }
 button { font: inherit; }
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #f1ca71;
+  outline-offset: 3px;
+}
 .game-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 27px 0 24px; }
 .topbar { height: 48px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
@@ -53,7 +57,7 @@ button { font: inherit; }
 .hud-actions { display: flex; gap: 8px; }
 .icon-button { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(166,198,190,.22); border-radius: 7px; background: rgba(5,20,28,.32); color: #c6d1c9; cursor: pointer; font-size: 18px; }
 .canvas-wrap { position: relative; background: #092532; }
-canvas { width: 100%; height: auto; display: block; aspect-ratio: 1000 / 620; }
+canvas { width: 100%; height: auto; display: block; aspect-ratio: 1000 / 620; touch-action: none; }
 .screen-layer { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(4,17,25,.35); backdrop-filter: blur(2px); transition: opacity .25s; }
 .screen-layer.hidden { opacity: 0; pointer-events: none; }
 .modal-card { width: min(450px, calc(100% - 30px)); padding: 30px 34px 28px; text-align: center; border: 1px solid rgba(228,190,103,.30); border-radius: 12px; background: linear-gradient(145deg, rgba(11,32,41,.96), rgba(8,24,33,.98)); box-shadow: 0 20px 70px rgba(0,0,0,.48); }
