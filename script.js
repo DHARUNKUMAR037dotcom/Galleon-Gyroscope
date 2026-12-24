@@ -490,7 +490,7 @@
   document.addEventListener("keydown", event => {
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(event.key)) event.preventDefault();
     if (event.repeat && ["p", "P", "r", "R", " "].includes(event.key)) return;
-    if (event.key === "p" || event.key === "P") {
+    if (event.key === "p" || event.key === "P" || event.key === "Escape") {
       togglePause();
       return;
     }

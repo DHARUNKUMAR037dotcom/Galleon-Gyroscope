@@ -16,6 +16,7 @@ dependencies.
 - **1 / 2 / 3**: select a ring
 - **Space**: activate the emergency dampener
 - **P**: pause or resume
+- **Escape**: pause or resume
 - **R**: restart the voyage
 - **Mouse / touch**: click and drag a ring
 
