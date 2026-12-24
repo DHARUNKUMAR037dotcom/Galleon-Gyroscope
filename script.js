@@ -135,7 +135,7 @@
   function moveRing(index, amount) {
     const prev = game.rings[index];
     game.rings[index] = wrapAngle(prev + amount);
-    const actual = game.rings[index] - prev;
+    const actual = wrapAngle(game.rings[index] - prev);
     const otherA = (index + 1) % 3;
     const otherB = (index + 2) % 3;
     game.rings[otherA] = wrapAngle(game.rings[otherA] + actual * .27);
