@@ -551,5 +551,6 @@
   new ResizeObserver(resizeCanvas).observe(canvas);
   resizeCanvas();
   showScreen("start");
+  updateHud();
   requestAnimationFrame(frame);
 })();
