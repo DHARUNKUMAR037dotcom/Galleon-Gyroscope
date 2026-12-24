@@ -575,7 +575,8 @@
     canvas.height = Math.round(rect.width * (H / W) * dpr);
     ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
   }
-  new ResizeObserver(resizeCanvas).observe(canvas);
+  if ("ResizeObserver" in window) new ResizeObserver(resizeCanvas).observe(canvas);
+  else window.addEventListener("resize", resizeCanvas);
   resizeCanvas();
   showScreen("start");
   updateHud();
