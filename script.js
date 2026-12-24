@@ -517,6 +517,9 @@
   });
   document.addEventListener("keyup", event => game.heldKeys.delete(event.key));
   window.addEventListener("blur", () => game.heldKeys.clear());
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && game.state === "playing") togglePause();
+  });
 
   modalCard.addEventListener("click", event => {
     const action = event.target.closest("[data-action]")?.dataset.action;
