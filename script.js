@@ -95,6 +95,10 @@
       game.state = "playing";
       hideScreen();
     }
+    const paused = game.state === "paused";
+    $("pauseButton").setAttribute("aria-pressed", String(paused));
+    $("pauseButton").setAttribute("aria-label", paused ? "Resume game" : "Pause game");
+    $("pauseButton").title = paused ? "Resume (P)" : "Pause (P)";
   }
 
   function activateSound() {
