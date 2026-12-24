@@ -75,6 +75,9 @@
     game.boostCooldown = 0;
     game.balls = level === 2 ? [{ x: 510, y: 440, vx: 0, vy: 0, r: 21 }, { x: 610, y: 440, vx: 0, vy: 0, r: 21 }, { x: 695, y: 440, vx: 0, vy: 0, r: 21 }] : [];
     game.bestStability = 100;
+    $("pauseButton").setAttribute("aria-pressed", "false");
+    $("pauseButton").setAttribute("aria-label", "Pause game");
+    $("pauseButton").title = "Pause (P)";
     showScreen("playing");
     updateHud();
   }
