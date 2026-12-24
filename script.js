@@ -85,6 +85,18 @@
     game.elapsed = 0;
   }
 
+  function togglePause() {
+    if (game.state === "playing") {
+      game.heldKeys.clear();
+      game.drag = null;
+      showScreen("paused");
+    } else if (game.state === "paused") {
+      game.heldKeys.clear();
+      game.state = "playing";
+      hideScreen();
+    }
+  }
+
   function activateSound() {
     if (!game.soundOn) return;
     if (!game.audio) game.audio = new (window.AudioContext || window.webkitAudioContext)();
@@ -475,8 +487,7 @@
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(event.key)) event.preventDefault();
     if (event.repeat && ["p", "P", "r", "R", " "].includes(event.key)) return;
     if (event.key === "p" || event.key === "P") {
-      if (game.state === "playing") showScreen("paused");
-      else if (game.state === "paused") { game.state = "playing"; hideScreen(); }
+      togglePause();
       return;
     }
     if (event.key === "r" || event.key === "R") { restart(); return; }
@@ -500,10 +511,7 @@
     if (action === "restart") restart();
   });
 
-  $("pauseButton").addEventListener("click", () => {
-    if (game.state === "playing") showScreen("paused");
-    else if (game.state === "paused") { game.state = "playing"; hideScreen(); }
-  });
+  $("pauseButton").addEventListener("click", togglePause);
   $("restartButton").addEventListener("click", restart);
   $("soundButton").addEventListener("click", () => {
     game.soundOn = !game.soundOn;
