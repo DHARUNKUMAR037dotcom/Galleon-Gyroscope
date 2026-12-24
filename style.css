@@ -54,6 +54,8 @@ button:focus-visible, a:focus-visible {
 .ballast-hud { margin-left: auto; min-width: 100px; }
 .ballast-hud strong { color: #9ed5bb; font: 500 11px var(--font-mono); }
 .ballast-hud strong.danger { color: #f0a36d; }
+.boost-hud { width: 83px; min-width: 70px; }
+.boost-hud strong { color: var(--gold); font: 500 11px var(--font-mono); }
 .hud-actions { display: flex; gap: 8px; }
 .icon-button { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid rgba(166,198,190,.22); border-radius: 7px; background: rgba(5,20,28,.32); color: #c6d1c9; cursor: pointer; font-size: 18px; }
 .canvas-wrap { position: relative; background: #092532; }
@@ -88,6 +90,7 @@ kbd:nth-of-type(4) { min-width: 39px; }
   .level-hud { width: 118px; }
   .stability-hud { width: 112px; }
   .ballast-hud { min-width: 75px; }
+  .boost-hud { width: 70px; min-width: 65px; }
   .hud-label { font-size: 8px; }
   .hud-item strong { font-size: 12px; }
   .hud-actions { margin-left: auto; gap: 5px; }
@@ -104,6 +107,7 @@ kbd:nth-of-type(4) { min-width: 39px; }
   .level-hud { width: 100px; }
   .stability-hud { width: 93px; }
   .ballast-hud { min-width: 63px; }
+  .boost-hud { width: 63px; min-width: 60px; }
   .hud-label { letter-spacing: .06em; }
   .page-caption { padding: 0 12px; font-size: 10px; }
   .modal-card { padding: 23px 20px; }

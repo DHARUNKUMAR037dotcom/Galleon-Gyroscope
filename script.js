@@ -275,6 +275,9 @@
     const ballLabel = game.level === 1 ? "NO CARGO" : game.balls.length ? `${game.balls.length} / 3 SECURE` : "LOST";
     $("ballastLabel").textContent = ballLabel;
     $("ballastLabel").classList.toggle("danger", game.level === 2 && game.balls.length < 3);
+    $("boostLabel").textContent = game.boost > 0 ? "ACTIVE" : game.boostCooldown > 0 ? `${Math.ceil(game.boostCooldown)}s` : "READY";
+    $("boostMeter").style.width = `${100 * (1 - game.boostCooldown / 9)}%`;
+    $("boostMeter").style.background = game.boostCooldown > 0 ? "#70b9ae" : "#e7b958";
     $("levelProgress").style.width = game.level === 1 ? `${Math.min(100, game.stableTime / 7 * 100)}%` : `${Math.min(100, game.elapsed / 75 * 100)}%`;
     $("footerTip").textContent = game.level === 1 ? `ALIGNMENT ${Math.round((1 - Math.min(1, Math.abs(game.tilt) / .5)) * 100)}% · click a ring to select` : `${game.balls.length} cannonballs aboard · don't let them roll off`;
   }
