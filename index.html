@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c2a">
+  <title>G1634: Galleon Gyroscope</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Galleon Gyroscope home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><strong>GALLEON</strong><small>GYROSCOPE · G1634</small></span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> ABANDONED WRECK · 1634</div>
+      <button class="sound-button" id="soundButton" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span>Sound on</span></button>
+    </header>
+
+    <section class="game-card" aria-label="Galleon Gyroscope game">
+      <div class="hud" id="hud">
+        <div class="hud-item level-hud"><span class="hud-label">VOYAGE</span><strong id="levelLabel">—</strong><div class="level-track"><i id="levelProgress"></i></div></div>
+        <div class="hud-item"><span class="hud-label">SCORE</span><strong id="scoreLabel">00000</strong></div>
+        <div class="hud-item timer-hud"><span class="hud-label">TIME</span><strong id="timerLabel">00:00</strong></div>
+        <div class="hud-item stability-hud"><span class="hud-label">HULL STABILITY</span><strong id="stabilityLabel">100%</strong><div class="meter"><i id="stabilityMeter"></i></div></div>
+        <div class="hud-item ballast-hud"><span class="hud-label">CANNON BALLAST</span><strong id="ballastLabel">SECURE</strong></div>
+        <div class="hud-actions"><button class="icon-button" id="pauseButton" type="button" aria-label="Pause game" title="Pause (P)">Ⅱ</button><button class="icon-button" id="restartButton" type="button" aria-label="Restart game" title="Restart (R)">↻</button></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="1000" height="620" aria-label="Underwater ship gyroscope game. Use arrow keys to balance the ship."></canvas>
+        <div class="screen-layer" id="screenLayer">
+          <section class="modal-card" id="modalCard" aria-live="polite"></section>
+        </div>
+      </div>
+      <footer class="game-footer">
+        <div class="footer-controls"><span class="footer-label">CONTROLS</span><kbd>←</kbd><kbd>→</kbd><span>rotate</span><kbd>↑</kbd><kbd>↓</kbd><span>align</span><kbd>SPACE</kbd><span>boost</span></div>
+        <div class="footer-tip" id="footerTip">Click and drag a ring to turn it</div>
+      </footer>
+    </section>
+    <p class="page-caption">A wrecked ship. A restless sea. One last mechanism between the galleon and the deep.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
