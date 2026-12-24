@@ -173,6 +173,8 @@
     if (game.elapsed >= game.nextJolt) {
       game.jolt = game.level === 1 ? .45 : .8;
       game.nextJolt = game.elapsed + (game.level === 1 ? 7 + Math.random() * 4 : 4 + Math.random() * 4);
+      addBurst(570, 360, "#a9d8d0", 9);
+      tone(96, .14, "triangle", .025);
     }
 
     const left = game.heldKeys.has("ArrowLeft");
