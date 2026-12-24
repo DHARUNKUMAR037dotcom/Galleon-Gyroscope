@@ -27,6 +27,7 @@
     boost: 0,
     boostCooldown: 0,
     jolt: 0,
+    nextJolt: 0,
     particles: [],
     bubbles: [],
     lastTime: 0,
@@ -73,6 +74,8 @@
     game.stableTime = 0;
     game.boost = 0;
     game.boostCooldown = 0;
+    game.jolt = 0;
+    game.nextJolt = level === 1 ? 5 : 3;
     game.balls = level === 2 ? [{ x: 510, y: 440, vx: 0, vy: 0, r: 21 }, { x: 610, y: 440, vx: 0, vy: 0, r: 21 }, { x: 695, y: 440, vx: 0, vy: 0, r: 21 }] : [];
     game.bestStability = 100;
     $("pauseButton").setAttribute("aria-pressed", "false");
@@ -167,6 +170,10 @@
     game.boostCooldown = Math.max(0, game.boostCooldown - dt);
     game.boost = Math.max(0, game.boost - dt);
     game.jolt = Math.max(0, game.jolt - dt);
+    if (game.elapsed >= game.nextJolt) {
+      game.jolt = game.level === 1 ? .45 : .8;
+      game.nextJolt = game.elapsed + (game.level === 1 ? 7 + Math.random() * 4 : 4 + Math.random() * 4);
+    }
 
     const left = game.heldKeys.has("ArrowLeft");
     const right = game.heldKeys.has("ArrowRight");
