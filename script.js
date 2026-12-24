@@ -224,14 +224,15 @@
 
   function updateBalls(dt) {
     const slope = Math.sin(game.tilt);
-    for (const ball of game.balls) {
+    for (let i = 0; i < game.balls.length; i++) {
+      const ball = game.balls[i];
       ball.vx += slope * 125 * dt;
       ball.vx *= Math.pow(.994, dt * 60);
       ball.x += ball.vx * dt;
       ball.y = 435 + Math.sin(game.tilt) * (ball.x - 500) * .22;
       if (ball.x - ball.r < 283 || ball.x + ball.r > 865) ball.vx += ball.x < 500 ? 2 : -2;
-      for (const other of game.balls) {
-        if (other === ball) continue;
+      for (let j = i + 1; j < game.balls.length; j++) {
+        const other = game.balls[j];
         const dx = other.x - ball.x;
         const min = ball.r + other.r;
         if (Math.abs(dx) < min && Math.abs(dx) > 0.01) {
